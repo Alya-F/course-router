@@ -1,0 +1,49 @@
+{
+  "code_ref": "3892cf204ff545df65185baba05c4f4e505da844",
+  "system": "macOS arm64",
+  "python": "Python 3.12.14",
+  "dependencies": "clean virtual environments, pip offline from local wheel cache",
+  "environments": {
+    ".venv": {
+      "packages": 74,
+      "matches_lock": true,
+      "pip_check": "No broken requirements found."
+    },
+    ".airflow-venv": {
+      "packages": 135,
+      "matches_lock": true,
+      "pip_check": "No broken requirements found."
+    }
+  },
+  "tests": "Ran 16 tests",
+  "gate": "Quality gate: кандидат выпущен, деградация остановлена, активная версия сохранена.",
+  "same_predictions_and_confidence": true,
+  "accuracy": {
+    "baseline": 0.8125,
+    "stable": 0.9375,
+    "candidate": 0.9375,
+    "regression": 0.25
+  },
+  "runs": {
+    "baseline": "5f9408af3a7347439ac1d02f523d4f05",
+    "stable": "332c8f03e6144f6aba81cdd709fa0b67",
+    "candidate": "1c44b4440887453aa4786e735a056710",
+    "regression": "ef23de6108554d83af927c245c77cf40"
+  },
+  "airflow": [
+    {
+      "id": "manual__2026-12-13T14:05:52.637849+00:00",
+      "state": "success"
+    },
+    {
+      "id": "manual__2026-12-13T14:05:56.171156+00:00",
+      "state": "failed"
+    },
+    {
+      "id": "manual__2026-12-13T14:05:58.748213+00:00",
+      "state": "success"
+    }
+  ],
+  "docker": "External to this clean clone. See docker.json for the real Docker Desktop run at 4138c33.",
+  "ci": "Local commands only. No hosted Actions run prior to publication."
+}

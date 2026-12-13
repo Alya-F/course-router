@@ -1,0 +1,41 @@
+{
+  "requests": 66,
+  "versions": {
+    "char-v3": 44,
+    "char-v2": 22
+  },
+  "statuses": {
+    "200": 54,
+    "422": 12
+  },
+  "errors_4xx": 12,
+  "errors_5xx": 0,
+  "latency": {
+    "n": 66,
+    "mean_ms": 0.3219,
+    "p95_ms": 0.4688,
+    "max_ms": 0.8882
+  },
+  "predict": {
+    "requests": 60,
+    "latency": {
+      "n": 60,
+      "mean_ms": 0.3287,
+      "p95_ms": 0.4688,
+      "max_ms": 0.8882
+    },
+    "inference": {
+      "n": 48,
+      "mean_ms": 0.1894,
+      "p95_ms": 0.2365,
+      "max_ms": 0.6912
+    },
+    "max_input_bytes": 1013,
+    "labels": {
+      "refund": 12,
+      "certificate": 9,
+      "order": 15,
+      "course": 12
+    }
+  }
+}

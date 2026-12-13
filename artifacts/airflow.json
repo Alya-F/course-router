@@ -1,0 +1,126 @@
+{
+  "airflow_version": "2.11.0",
+  "dag_id": "course_router",
+  "edges": [
+    [
+      "evaluate",
+      "validate"
+    ],
+    [
+      "prepare",
+      "evaluate"
+    ],
+    [
+      "validate",
+      "publish"
+    ]
+  ],
+  "runs": [
+    {
+      "execution": "af-3972c5e19d99-1",
+      "variant": "candidate",
+      "version": "char-v3",
+      "code_ref": "3892cf204ff545df65185baba05c4f4e505da844",
+      "source_sha256": "09d829e25afec257b659820af960124a34641349fd3f1d0c5fc8cc2c3fc31081",
+      "inputs_sha256": {
+        "data/train.csv": "8b91b48f06159d7019c52413842ce1a3829485615d4766143166c4bbfa724d4a",
+        "eval/cases.jsonl": "4c35bf73531d3f1f95b64ea8830a161566df6325cfb79b7526edee0c57da5e2b",
+        "eval/policy.json": "9182592ec9ae374ace3e547a700095a046b46b4908c8a59067d180ae1fba158c",
+        "router/config.json": "d2eb0c0dce45c53001b644202404b74b801726fbd35a39c47f18dce1af0cb0fa"
+      },
+      "accuracy": 0.9375,
+      "dag_run_id": "manual__2026-12-13T14:04:09.147226+00:00",
+      "state": "success",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "gate_passed": true,
+      "gate_checks": {
+        "accuracy": true,
+        "recall": true,
+        "invalid": true
+      },
+      "active_before": null,
+      "active_after": "af-3972c5e19d99-1",
+      "active_version": "char-v3",
+      "models_sha256": {
+        "af-3972c5e19d99-1": "964e46eb7e5a6235f8d0bcab135f1667efa47f588a8d966059553a23de498388"
+      },
+      "previous_files_verified": 0
+    },
+    {
+      "execution": "af-3972c5e19d99-2",
+      "variant": "regression",
+      "version": "prior-probe",
+      "code_ref": "3892cf204ff545df65185baba05c4f4e505da844",
+      "source_sha256": "09d829e25afec257b659820af960124a34641349fd3f1d0c5fc8cc2c3fc31081",
+      "inputs_sha256": {
+        "data/train.csv": "8b91b48f06159d7019c52413842ce1a3829485615d4766143166c4bbfa724d4a",
+        "eval/cases.jsonl": "4c35bf73531d3f1f95b64ea8830a161566df6325cfb79b7526edee0c57da5e2b",
+        "eval/policy.json": "9182592ec9ae374ace3e547a700095a046b46b4908c8a59067d180ae1fba158c",
+        "router/config.json": "d2eb0c0dce45c53001b644202404b74b801726fbd35a39c47f18dce1af0cb0fa"
+      },
+      "accuracy": 0.25,
+      "dag_run_id": "manual__2026-12-13T14:04:13.121733+00:00",
+      "state": "failed",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "failed",
+        "publish": "upstream_failed"
+      },
+      "gate_passed": false,
+      "gate_checks": {
+        "accuracy": false,
+        "recall": false,
+        "invalid": true
+      },
+      "active_before": "af-3972c5e19d99-1",
+      "active_after": "af-3972c5e19d99-1",
+      "active_version": "char-v3",
+      "models_sha256": {
+        "af-3972c5e19d99-1": "964e46eb7e5a6235f8d0bcab135f1667efa47f588a8d966059553a23de498388"
+      },
+      "previous_files_verified": 5
+    },
+    {
+      "execution": "af-3972c5e19d99-3",
+      "variant": "candidate",
+      "version": "char-v3",
+      "code_ref": "3892cf204ff545df65185baba05c4f4e505da844",
+      "source_sha256": "09d829e25afec257b659820af960124a34641349fd3f1d0c5fc8cc2c3fc31081",
+      "inputs_sha256": {
+        "data/train.csv": "8b91b48f06159d7019c52413842ce1a3829485615d4766143166c4bbfa724d4a",
+        "eval/cases.jsonl": "4c35bf73531d3f1f95b64ea8830a161566df6325cfb79b7526edee0c57da5e2b",
+        "eval/policy.json": "9182592ec9ae374ace3e547a700095a046b46b4908c8a59067d180ae1fba158c",
+        "router/config.json": "d2eb0c0dce45c53001b644202404b74b801726fbd35a39c47f18dce1af0cb0fa"
+      },
+      "accuracy": 0.9375,
+      "dag_run_id": "manual__2026-12-13T14:04:15.915441+00:00",
+      "state": "success",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "gate_passed": true,
+      "gate_checks": {
+        "accuracy": true,
+        "recall": true,
+        "invalid": true
+      },
+      "active_before": "af-3972c5e19d99-1",
+      "active_after": "af-3972c5e19d99-3",
+      "active_version": "char-v3",
+      "models_sha256": {
+        "af-3972c5e19d99-1": "964e46eb7e5a6235f8d0bcab135f1667efa47f588a8d966059553a23de498388",
+        "af-3972c5e19d99-3": "964e46eb7e5a6235f8d0bcab135f1667efa47f588a8d966059553a23de498388"
+      },
+      "previous_files_verified": 5
+    }
+  ]
+}

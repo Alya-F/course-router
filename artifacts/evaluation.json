@@ -1,0 +1,1265 @@
+{
+  "baseline": {
+    "inputs": {
+      "execution": "7e00c0a3bf-baseline",
+      "variant": "baseline",
+      "track": true,
+      "command": "python -m pipeline run --variant baseline --execution=7e00c0a3bf-baseline --track",
+      "code_ref": "3892cf204ff545df65185baba05c4f4e505da844",
+      "source_sha256": "09d829e25afec257b659820af960124a34641349fd3f1d0c5fc8cc2c3fc31081",
+      "python": "3.12.14",
+      "platform": "Darwin-arm64",
+      "packages": {
+        "numpy": "2.4.2",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "joblib": "1.5.3",
+        "threadpoolctl": "3.6.0",
+        "mlflow": "2.22.1",
+        "pandas": "2.2.3",
+        "fastapi": "0.115.12",
+        "starlette": "0.46.2",
+        "pydantic": "2.11.7",
+        "uvicorn": "0.34.3",
+        "httpx": "0.28.1",
+        "pyarrow": "19.0.1",
+        "SQLAlchemy": "2.0.41"
+      },
+      "inputs": {
+        "data/train.csv": "8b91b48f06159d7019c52413842ce1a3829485615d4766143166c4bbfa724d4a",
+        "eval/cases.jsonl": "4c35bf73531d3f1f95b64ea8830a161566df6325cfb79b7526edee0c57da5e2b",
+        "eval/policy.json": "9182592ec9ae374ace3e547a700095a046b46b4908c8a59067d180ae1fba158c",
+        "router/config.json": "d2eb0c0dce45c53001b644202404b74b801726fbd35a39c47f18dce1af0cb0fa"
+      },
+      "train_version": "train-1",
+      "eval_version": "eval-1",
+      "seed": 42,
+      "model": {
+        "version": "word-v1",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "C": 1
+      },
+      "features": {
+        "tfidf": true,
+        "norm": "l2",
+        "lowercase": true,
+        "sublinear_tf": true
+      },
+      "estimator": {
+        "class": "LogisticRegression",
+        "solver": "lbfgs",
+        "max_iter": 500
+      },
+      "train_count": 80,
+      "eval_count": 20
+    },
+    "report": {
+      "accuracy": 0.8125,
+      "correct": 13,
+      "total": 16,
+      "recall": {
+        "refund": 1.0,
+        "certificate": 0.5,
+        "order": 1.0,
+        "course": 0.75
+      },
+      "invalid_rejection": 1.0,
+      "matrix": {
+        "refund": {
+          "refund": 4,
+          "certificate": 0,
+          "order": 0,
+          "course": 0,
+          "reject": 0
+        },
+        "certificate": {
+          "refund": 0,
+          "certificate": 2,
+          "order": 2,
+          "course": 0,
+          "reject": 0
+        },
+        "order": {
+          "refund": 0,
+          "certificate": 0,
+          "order": 4,
+          "course": 0,
+          "reject": 0
+        },
+        "course": {
+          "refund": 0,
+          "certificate": 0,
+          "order": 1,
+          "course": 3,
+          "reject": 0
+        }
+      },
+      "predictions": [
+        {
+          "id": "E01",
+          "category": "normal",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.593417,
+          "correct": true,
+          "latency_ms": 0.24546
+        },
+        {
+          "id": "E02",
+          "category": "normal",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.456109,
+          "correct": true,
+          "latency_ms": 0.15792
+        },
+        {
+          "id": "E03",
+          "category": "normal",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.417901,
+          "correct": true,
+          "latency_ms": 0.14625
+        },
+        {
+          "id": "E04",
+          "category": "normal",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.282402,
+          "correct": true,
+          "latency_ms": 0.13367
+        },
+        {
+          "id": "E05",
+          "category": "normal",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.422316,
+          "correct": true,
+          "latency_ms": 0.13404
+        },
+        {
+          "id": "E06",
+          "category": "normal",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.473552,
+          "correct": true,
+          "latency_ms": 0.12933
+        },
+        {
+          "id": "E07",
+          "category": "normal",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.344454,
+          "correct": true,
+          "latency_ms": 0.12496
+        },
+        {
+          "id": "E08",
+          "category": "normal",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.292472,
+          "correct": true,
+          "latency_ms": 0.12504
+        },
+        {
+          "id": "E09",
+          "category": "boundary",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.406939,
+          "correct": true,
+          "latency_ms": 0.12612
+        },
+        {
+          "id": "E10",
+          "category": "boundary",
+          "expected": "certificate",
+          "label": "order",
+          "confidence": 0.365595,
+          "correct": false,
+          "latency_ms": 0.12492
+        },
+        {
+          "id": "E11",
+          "category": "boundary",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.3057,
+          "correct": true,
+          "latency_ms": 0.12454
+        },
+        {
+          "id": "E12",
+          "category": "boundary",
+          "expected": "course",
+          "label": "order",
+          "confidence": 0.365039,
+          "correct": false,
+          "latency_ms": 0.13033
+        },
+        {
+          "id": "E13",
+          "category": "boundary",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.370834,
+          "correct": true,
+          "latency_ms": 0.12971
+        },
+        {
+          "id": "E14",
+          "category": "boundary",
+          "expected": "certificate",
+          "label": "order",
+          "confidence": 0.387243,
+          "correct": false,
+          "latency_ms": 0.13496
+        },
+        {
+          "id": "E15",
+          "category": "boundary",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.43142,
+          "correct": true,
+          "latency_ms": 0.12779
+        },
+        {
+          "id": "E16",
+          "category": "boundary",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.261695,
+          "correct": true,
+          "latency_ms": 0.12554
+        },
+        {
+          "id": "E17",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00171
+        },
+        {
+          "id": "E18",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00192
+        },
+        {
+          "id": "E19",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00267
+        },
+        {
+          "id": "E20",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.0005
+        }
+      ],
+      "version": "word-v1",
+      "model_sha256": "593d4d313d4041378792e0b6a5bffb4527e5e3717e121925a537720b3ea30246",
+      "model_bytes": 8577,
+      "train_ms": 3.8175,
+      "n_features": 228,
+      "inputs_sha256": "a549f99942ef946790605e301e266240b4dbbd3ed39312051eea431c99b8a496"
+    },
+    "gate": {
+      "passed": true,
+      "checks": {
+        "accuracy": true,
+        "recall": true,
+        "invalid": true
+      },
+      "policy": {
+        "version": "gate-1",
+        "eval_version": "eval-1",
+        "train_version": "train-1",
+        "min_accuracy": 0.8,
+        "min_class_recall": 0.5,
+        "required_invalid_rejection": 1,
+        "valid_per_class": 4,
+        "invalid_count": 4
+      },
+      "report_sha256": "ee09ce8842a1b9d6ac7db8e1c43e941cbad13f09027c6d5fec80bcd0815e7144"
+    },
+    "train_cv": {
+      "accuracy_by_fold": [
+        0.625,
+        0.6875,
+        0.5,
+        0.375,
+        0.625
+      ],
+      "accuracy": 0.5625,
+      "log_loss": 1.23146
+    }
+  },
+  "stable": {
+    "inputs": {
+      "execution": "7e00c0a3bf-stable",
+      "variant": "stable",
+      "track": true,
+      "command": "python -m pipeline run --variant stable --execution=7e00c0a3bf-stable --track",
+      "code_ref": "3892cf204ff545df65185baba05c4f4e505da844",
+      "source_sha256": "09d829e25afec257b659820af960124a34641349fd3f1d0c5fc8cc2c3fc31081",
+      "python": "3.12.14",
+      "platform": "Darwin-arm64",
+      "packages": {
+        "numpy": "2.4.2",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "joblib": "1.5.3",
+        "threadpoolctl": "3.6.0",
+        "mlflow": "2.22.1",
+        "pandas": "2.2.3",
+        "fastapi": "0.115.12",
+        "starlette": "0.46.2",
+        "pydantic": "2.11.7",
+        "uvicorn": "0.34.3",
+        "httpx": "0.28.1",
+        "pyarrow": "19.0.1",
+        "SQLAlchemy": "2.0.41"
+      },
+      "inputs": {
+        "data/train.csv": "8b91b48f06159d7019c52413842ce1a3829485615d4766143166c4bbfa724d4a",
+        "eval/cases.jsonl": "4c35bf73531d3f1f95b64ea8830a161566df6325cfb79b7526edee0c57da5e2b",
+        "eval/policy.json": "9182592ec9ae374ace3e547a700095a046b46b4908c8a59067d180ae1fba158c",
+        "router/config.json": "d2eb0c0dce45c53001b644202404b74b801726fbd35a39c47f18dce1af0cb0fa"
+      },
+      "train_version": "train-1",
+      "eval_version": "eval-1",
+      "seed": 42,
+      "model": {
+        "version": "char-v2",
+        "analyzer": "char_wb",
+        "ngram_range": [
+          3,
+          5
+        ],
+        "C": 2
+      },
+      "features": {
+        "tfidf": true,
+        "norm": "l2",
+        "lowercase": true,
+        "sublinear_tf": true
+      },
+      "estimator": {
+        "class": "LogisticRegression",
+        "solver": "lbfgs",
+        "max_iter": 500
+      },
+      "train_count": 80,
+      "eval_count": 20
+    },
+    "report": {
+      "accuracy": 0.9375,
+      "correct": 15,
+      "total": 16,
+      "recall": {
+        "refund": 1.0,
+        "certificate": 0.75,
+        "order": 1.0,
+        "course": 1.0
+      },
+      "invalid_rejection": 1.0,
+      "matrix": {
+        "refund": {
+          "refund": 4,
+          "certificate": 0,
+          "order": 0,
+          "course": 0,
+          "reject": 0
+        },
+        "certificate": {
+          "refund": 0,
+          "certificate": 3,
+          "order": 1,
+          "course": 0,
+          "reject": 0
+        },
+        "order": {
+          "refund": 0,
+          "certificate": 0,
+          "order": 4,
+          "course": 0,
+          "reject": 0
+        },
+        "course": {
+          "refund": 0,
+          "certificate": 0,
+          "order": 0,
+          "course": 4,
+          "reject": 0
+        }
+      },
+      "predictions": [
+        {
+          "id": "E01",
+          "category": "normal",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.750936,
+          "correct": true,
+          "latency_ms": 0.30925
+        },
+        {
+          "id": "E02",
+          "category": "normal",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.709996,
+          "correct": true,
+          "latency_ms": 0.18308
+        },
+        {
+          "id": "E03",
+          "category": "normal",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.492299,
+          "correct": true,
+          "latency_ms": 0.16742
+        },
+        {
+          "id": "E04",
+          "category": "normal",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.624216,
+          "correct": true,
+          "latency_ms": 0.15521
+        },
+        {
+          "id": "E05",
+          "category": "normal",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.738952,
+          "correct": true,
+          "latency_ms": 0.15296
+        },
+        {
+          "id": "E06",
+          "category": "normal",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.582004,
+          "correct": true,
+          "latency_ms": 0.151
+        },
+        {
+          "id": "E07",
+          "category": "normal",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.50269,
+          "correct": true,
+          "latency_ms": 0.14562
+        },
+        {
+          "id": "E08",
+          "category": "normal",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.480967,
+          "correct": true,
+          "latency_ms": 0.15008
+        },
+        {
+          "id": "E09",
+          "category": "boundary",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.633244,
+          "correct": true,
+          "latency_ms": 0.16533
+        },
+        {
+          "id": "E10",
+          "category": "boundary",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.492358,
+          "correct": true,
+          "latency_ms": 0.1535
+        },
+        {
+          "id": "E11",
+          "category": "boundary",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.384556,
+          "correct": true,
+          "latency_ms": 0.14938
+        },
+        {
+          "id": "E12",
+          "category": "boundary",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.393481,
+          "correct": true,
+          "latency_ms": 0.16183
+        },
+        {
+          "id": "E13",
+          "category": "boundary",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.617536,
+          "correct": true,
+          "latency_ms": 0.15783
+        },
+        {
+          "id": "E14",
+          "category": "boundary",
+          "expected": "certificate",
+          "label": "order",
+          "confidence": 0.454897,
+          "correct": false,
+          "latency_ms": 0.15904
+        },
+        {
+          "id": "E15",
+          "category": "boundary",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.559977,
+          "correct": true,
+          "latency_ms": 0.15421
+        },
+        {
+          "id": "E16",
+          "category": "boundary",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.410394,
+          "correct": true,
+          "latency_ms": 0.15212
+        },
+        {
+          "id": "E17",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00158
+        },
+        {
+          "id": "E18",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00179
+        },
+        {
+          "id": "E19",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00258
+        },
+        {
+          "id": "E20",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00038
+        }
+      ],
+      "version": "char-v2",
+      "model_sha256": "81e2a2782ec6b8b807772a1bfb8050987dbbc203965632d7d43529f868247840",
+      "model_bytes": 41666,
+      "train_ms": 9.4124,
+      "n_features": 2491,
+      "inputs_sha256": "32238c7f89be1ec622abe5a3761cff57ef97906ab15a083660d020e9b6895cb6"
+    },
+    "gate": {
+      "passed": true,
+      "checks": {
+        "accuracy": true,
+        "recall": true,
+        "invalid": true
+      },
+      "policy": {
+        "version": "gate-1",
+        "eval_version": "eval-1",
+        "train_version": "train-1",
+        "min_accuracy": 0.8,
+        "min_class_recall": 0.5,
+        "required_invalid_rejection": 1,
+        "valid_per_class": 4,
+        "invalid_count": 4
+      },
+      "report_sha256": "8694a65303b8fb7a8213f81777910dab88887451f182b5946080b4dc2a4f1632"
+    },
+    "train_cv": {
+      "accuracy_by_fold": [
+        0.875,
+        0.75,
+        0.8125,
+        0.625,
+        0.8125
+      ],
+      "accuracy": 0.775,
+      "log_loss": 0.950352
+    }
+  },
+  "candidate": {
+    "inputs": {
+      "execution": "7e00c0a3bf-candidate",
+      "variant": "candidate",
+      "track": true,
+      "command": "python -m pipeline run --variant candidate --execution=7e00c0a3bf-candidate --track",
+      "code_ref": "3892cf204ff545df65185baba05c4f4e505da844",
+      "source_sha256": "09d829e25afec257b659820af960124a34641349fd3f1d0c5fc8cc2c3fc31081",
+      "python": "3.12.14",
+      "platform": "Darwin-arm64",
+      "packages": {
+        "numpy": "2.4.2",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "joblib": "1.5.3",
+        "threadpoolctl": "3.6.0",
+        "mlflow": "2.22.1",
+        "pandas": "2.2.3",
+        "fastapi": "0.115.12",
+        "starlette": "0.46.2",
+        "pydantic": "2.11.7",
+        "uvicorn": "0.34.3",
+        "httpx": "0.28.1",
+        "pyarrow": "19.0.1",
+        "SQLAlchemy": "2.0.41"
+      },
+      "inputs": {
+        "data/train.csv": "8b91b48f06159d7019c52413842ce1a3829485615d4766143166c4bbfa724d4a",
+        "eval/cases.jsonl": "4c35bf73531d3f1f95b64ea8830a161566df6325cfb79b7526edee0c57da5e2b",
+        "eval/policy.json": "9182592ec9ae374ace3e547a700095a046b46b4908c8a59067d180ae1fba158c",
+        "router/config.json": "d2eb0c0dce45c53001b644202404b74b801726fbd35a39c47f18dce1af0cb0fa"
+      },
+      "train_version": "train-1",
+      "eval_version": "eval-1",
+      "seed": 42,
+      "model": {
+        "version": "char-v3",
+        "analyzer": "char_wb",
+        "ngram_range": [
+          2,
+          5
+        ],
+        "C": 4
+      },
+      "features": {
+        "tfidf": true,
+        "norm": "l2",
+        "lowercase": true,
+        "sublinear_tf": true
+      },
+      "estimator": {
+        "class": "LogisticRegression",
+        "solver": "lbfgs",
+        "max_iter": 500
+      },
+      "train_count": 80,
+      "eval_count": 20
+    },
+    "report": {
+      "accuracy": 0.9375,
+      "correct": 15,
+      "total": 16,
+      "recall": {
+        "refund": 1.0,
+        "certificate": 0.75,
+        "order": 1.0,
+        "course": 1.0
+      },
+      "invalid_rejection": 1.0,
+      "matrix": {
+        "refund": {
+          "refund": 4,
+          "certificate": 0,
+          "order": 0,
+          "course": 0,
+          "reject": 0
+        },
+        "certificate": {
+          "refund": 0,
+          "certificate": 3,
+          "order": 1,
+          "course": 0,
+          "reject": 0
+        },
+        "order": {
+          "refund": 0,
+          "certificate": 0,
+          "order": 4,
+          "course": 0,
+          "reject": 0
+        },
+        "course": {
+          "refund": 0,
+          "certificate": 0,
+          "order": 0,
+          "course": 4,
+          "reject": 0
+        }
+      },
+      "predictions": [
+        {
+          "id": "E01",
+          "category": "normal",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.857021,
+          "correct": true,
+          "latency_ms": 0.26296
+        },
+        {
+          "id": "E02",
+          "category": "normal",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.823847,
+          "correct": true,
+          "latency_ms": 0.17833
+        },
+        {
+          "id": "E03",
+          "category": "normal",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.573044,
+          "correct": true,
+          "latency_ms": 0.17342
+        },
+        {
+          "id": "E04",
+          "category": "normal",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.747351,
+          "correct": true,
+          "latency_ms": 0.15438
+        },
+        {
+          "id": "E05",
+          "category": "normal",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.85615,
+          "correct": true,
+          "latency_ms": 0.15467
+        },
+        {
+          "id": "E06",
+          "category": "normal",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.705642,
+          "correct": true,
+          "latency_ms": 0.14892
+        },
+        {
+          "id": "E07",
+          "category": "normal",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.582183,
+          "correct": true,
+          "latency_ms": 0.14863
+        },
+        {
+          "id": "E08",
+          "category": "normal",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.568001,
+          "correct": true,
+          "latency_ms": 0.15679
+        },
+        {
+          "id": "E09",
+          "category": "boundary",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.756801,
+          "correct": true,
+          "latency_ms": 0.17013
+        },
+        {
+          "id": "E10",
+          "category": "boundary",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.579057,
+          "correct": true,
+          "latency_ms": 0.15846
+        },
+        {
+          "id": "E11",
+          "category": "boundary",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.483632,
+          "correct": true,
+          "latency_ms": 0.15262
+        },
+        {
+          "id": "E12",
+          "category": "boundary",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.422067,
+          "correct": true,
+          "latency_ms": 0.16571
+        },
+        {
+          "id": "E13",
+          "category": "boundary",
+          "expected": "refund",
+          "label": "refund",
+          "confidence": 0.728858,
+          "correct": true,
+          "latency_ms": 0.16517
+        },
+        {
+          "id": "E14",
+          "category": "boundary",
+          "expected": "certificate",
+          "label": "order",
+          "confidence": 0.497601,
+          "correct": false,
+          "latency_ms": 0.16646
+        },
+        {
+          "id": "E15",
+          "category": "boundary",
+          "expected": "order",
+          "label": "order",
+          "confidence": 0.642036,
+          "correct": true,
+          "latency_ms": 0.16371
+        },
+        {
+          "id": "E16",
+          "category": "boundary",
+          "expected": "course",
+          "label": "course",
+          "confidence": 0.514515,
+          "correct": true,
+          "latency_ms": 0.16325
+        },
+        {
+          "id": "E17",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00146
+        },
+        {
+          "id": "E18",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00208
+        },
+        {
+          "id": "E19",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00246
+        },
+        {
+          "id": "E20",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00037
+        }
+      ],
+      "version": "char-v3",
+      "model_sha256": "964e46eb7e5a6235f8d0bcab135f1667efa47f588a8d966059553a23de498388",
+      "model_bytes": 49947,
+      "train_ms": 12.1219,
+      "n_features": 2807,
+      "inputs_sha256": "4d17bf33b16b0f2c84953212aede29a4e4c6b470e98fa430c4c5d353fabd7978"
+    },
+    "gate": {
+      "passed": true,
+      "checks": {
+        "accuracy": true,
+        "recall": true,
+        "invalid": true
+      },
+      "policy": {
+        "version": "gate-1",
+        "eval_version": "eval-1",
+        "train_version": "train-1",
+        "min_accuracy": 0.8,
+        "min_class_recall": 0.5,
+        "required_invalid_rejection": 1,
+        "valid_per_class": 4,
+        "invalid_count": 4
+      },
+      "report_sha256": "b189f654770c6be817eac854f199985c840a41f12505617ddcab5f7fb6681b88"
+    },
+    "train_cv": {
+      "accuracy_by_fold": [
+        0.9375,
+        0.75,
+        0.8125,
+        0.625,
+        0.875
+      ],
+      "accuracy": 0.8,
+      "log_loss": 0.840324
+    }
+  },
+  "regression": {
+    "inputs": {
+      "execution": "7e00c0a3bf-regression",
+      "variant": "regression",
+      "track": true,
+      "command": "python -m pipeline run --variant regression --execution=7e00c0a3bf-regression --track",
+      "code_ref": "3892cf204ff545df65185baba05c4f4e505da844",
+      "source_sha256": "09d829e25afec257b659820af960124a34641349fd3f1d0c5fc8cc2c3fc31081",
+      "python": "3.12.14",
+      "platform": "Darwin-arm64",
+      "packages": {
+        "numpy": "2.4.2",
+        "scipy": "1.17.0",
+        "scikit-learn": "1.8.0",
+        "joblib": "1.5.3",
+        "threadpoolctl": "3.6.0",
+        "mlflow": "2.22.1",
+        "pandas": "2.2.3",
+        "fastapi": "0.115.12",
+        "starlette": "0.46.2",
+        "pydantic": "2.11.7",
+        "uvicorn": "0.34.3",
+        "httpx": "0.28.1",
+        "pyarrow": "19.0.1",
+        "SQLAlchemy": "2.0.41"
+      },
+      "inputs": {
+        "data/train.csv": "8b91b48f06159d7019c52413842ce1a3829485615d4766143166c4bbfa724d4a",
+        "eval/cases.jsonl": "4c35bf73531d3f1f95b64ea8830a161566df6325cfb79b7526edee0c57da5e2b",
+        "eval/policy.json": "9182592ec9ae374ace3e547a700095a046b46b4908c8a59067d180ae1fba158c",
+        "router/config.json": "d2eb0c0dce45c53001b644202404b74b801726fbd35a39c47f18dce1af0cb0fa"
+      },
+      "train_version": "train-1",
+      "eval_version": "eval-1",
+      "seed": 42,
+      "model": {
+        "version": "prior-probe",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "strategy": "prior"
+      },
+      "features": {
+        "tfidf": true,
+        "norm": "l2",
+        "lowercase": true,
+        "sublinear_tf": true
+      },
+      "estimator": {
+        "class": "DummyClassifier"
+      },
+      "train_count": 80,
+      "eval_count": 20
+    },
+    "report": {
+      "accuracy": 0.25,
+      "correct": 4,
+      "total": 16,
+      "recall": {
+        "refund": 0.0,
+        "certificate": 1.0,
+        "order": 0.0,
+        "course": 0.0
+      },
+      "invalid_rejection": 1.0,
+      "matrix": {
+        "refund": {
+          "refund": 0,
+          "certificate": 4,
+          "order": 0,
+          "course": 0,
+          "reject": 0
+        },
+        "certificate": {
+          "refund": 0,
+          "certificate": 4,
+          "order": 0,
+          "course": 0,
+          "reject": 0
+        },
+        "order": {
+          "refund": 0,
+          "certificate": 4,
+          "order": 0,
+          "course": 0,
+          "reject": 0
+        },
+        "course": {
+          "refund": 0,
+          "certificate": 4,
+          "order": 0,
+          "course": 0,
+          "reject": 0
+        }
+      },
+      "predictions": [
+        {
+          "id": "E01",
+          "category": "normal",
+          "expected": "refund",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.18258
+        },
+        {
+          "id": "E02",
+          "category": "normal",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": true,
+          "latency_ms": 0.10883
+        },
+        {
+          "id": "E03",
+          "category": "normal",
+          "expected": "order",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.10729
+        },
+        {
+          "id": "E04",
+          "category": "normal",
+          "expected": "course",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09625
+        },
+        {
+          "id": "E05",
+          "category": "normal",
+          "expected": "refund",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09942
+        },
+        {
+          "id": "E06",
+          "category": "normal",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": true,
+          "latency_ms": 0.09162
+        },
+        {
+          "id": "E07",
+          "category": "normal",
+          "expected": "order",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09742
+        },
+        {
+          "id": "E08",
+          "category": "normal",
+          "expected": "course",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09054
+        },
+        {
+          "id": "E09",
+          "category": "boundary",
+          "expected": "refund",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09725
+        },
+        {
+          "id": "E10",
+          "category": "boundary",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": true,
+          "latency_ms": 0.09354
+        },
+        {
+          "id": "E11",
+          "category": "boundary",
+          "expected": "order",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09562
+        },
+        {
+          "id": "E12",
+          "category": "boundary",
+          "expected": "course",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09325
+        },
+        {
+          "id": "E13",
+          "category": "boundary",
+          "expected": "refund",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09475
+        },
+        {
+          "id": "E14",
+          "category": "boundary",
+          "expected": "certificate",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": true,
+          "latency_ms": 0.09546
+        },
+        {
+          "id": "E15",
+          "category": "boundary",
+          "expected": "order",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09654
+        },
+        {
+          "id": "E16",
+          "category": "boundary",
+          "expected": "course",
+          "label": "certificate",
+          "confidence": 0.25,
+          "correct": false,
+          "latency_ms": 0.09579
+        },
+        {
+          "id": "E17",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00146
+        },
+        {
+          "id": "E18",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00192
+        },
+        {
+          "id": "E19",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00229
+        },
+        {
+          "id": "E20",
+          "category": "invalid",
+          "expected": "reject",
+          "label": "reject",
+          "confidence": null,
+          "correct": true,
+          "latency_ms": 0.00029
+        }
+      ],
+      "version": "prior-probe",
+      "model_sha256": "32c1af1a9f6612225d1ad42be867fe717ed9e17ee795625c5f213ac840f49911",
+      "model_bytes": 3100,
+      "train_ms": 1.0154,
+      "n_features": 228,
+      "inputs_sha256": "1ba60f5fb561346a96b4cc6988d01cc133d8409cc41997516773c976d535b8be"
+    },
+    "gate": {
+      "passed": false,
+      "checks": {
+        "accuracy": false,
+        "recall": false,
+        "invalid": true
+      },
+      "policy": {
+        "version": "gate-1",
+        "eval_version": "eval-1",
+        "train_version": "train-1",
+        "min_accuracy": 0.8,
+        "min_class_recall": 0.5,
+        "required_invalid_rejection": 1,
+        "valid_per_class": 4,
+        "invalid_count": 4
+      },
+      "report_sha256": "93b5de497340f3d2f67d753e3436242f52557dbbfdf22b70c341ac36c214b33c"
+    }
+  }
+}

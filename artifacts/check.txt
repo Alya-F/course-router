@@ -1,0 +1,24 @@
+test_bad_encoding_and_unknown_route (test_api.ApiTests.test_bad_encoding_and_unknown_route) ... ok
+test_body_limit_including_chunked_upload (test_api.ApiTests.test_body_limit_including_chunked_upload) ... ok
+test_health_and_version (test_api.ApiTests.test_health_and_version) ... ok
+test_invalid_requests_never_call_model (test_api.ApiTests.test_invalid_requests_never_call_model) ... ok
+test_model_failure_and_summary (test_api.ApiTests.test_model_failure_and_summary) ... ok
+test_prediction_and_private_log (test_api.ApiTests.test_prediction_and_private_log) ... ok
+test_degradation_and_late_labels (test_monitor.SignalTests.test_degradation_and_late_labels) ... ok
+test_contract (test_pipeline.ModelTests.test_contract) ... ok
+test_gate_thresholds (test_pipeline.ModelTests.test_gate_thresholds) ... ok
+test_reproducibility (test_pipeline.ModelTests.test_reproducibility) ... ok
+test_blocked_run_cannot_publish (test_pipeline.ReleaseTests.test_blocked_run_cannot_publish) ... ok
+test_changed_report_after_validation (test_pipeline.ReleaseTests.test_changed_report_after_validation) ... ok
+test_changed_report_before_validation (test_pipeline.ReleaseTests.test_changed_report_before_validation) ... ok
+test_corrupt_published_files (test_pipeline.ReleaseTests.test_corrupt_published_files) ... ok
+test_no_skip_or_reuse_of_id (test_pipeline.ReleaseTests.test_no_skip_or_reuse_of_id) ... ok
+test_replay_and_rollback (test_pipeline.ReleaseTests.test_replay_and_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.049s
+
+OK
+{"execution": "ci-good", "version": "char-v3", "code_ref": "3892cf204ff545df65185baba05c4f4e505da844", "model_sha256": "964e46eb7e5a6235f8d0bcab135f1667efa47f588a8d966059553a23de498388", "gate_sha256": "b3c3c89678125c94335fa8f0be84962a9480e0422a780caf7987ed16dff64648", "run_id": null, "active_execution": "ci-good"}
+Версия prior-probe заблокирована: {'accuracy': False, 'recall': False, 'invalid': True}
+Quality gate: кандидат выпущен, деградация остановлена, активная версия сохранена.

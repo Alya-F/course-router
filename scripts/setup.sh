@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 py="${PYTHON_BIN:-python3.12}"
+# Стандартное расположение локального Python 3.12 у uv на Apple Silicon.
+mac_python="$HOME/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12"
+if [[ -z "${PYTHON_BIN:-}" && -x "$mac_python" ]] && ! command -v python3.12 >/dev/null; then
+  py="$mac_python"
+fi
 if [[ ! -x .venv/bin/python || ! -x .airflow-venv/bin/python ]]; then
   "$py" -c 'import sys; assert sys.version_info[:2] == (3,12), "Нужен Python 3.12"'
   [[ -x .venv/bin/python ]] || "$py" -m venv .venv

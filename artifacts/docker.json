@@ -1,0 +1,105 @@
+{
+  "tag": "course-router:1.0.0",
+  "image_id": "sha256:769db3adc5094ace752f9d597729bd227b17a225ace69beef2fa20a37656df12",
+  "engine": "29.10.1",
+  "cpu_limit": 1,
+  "memory_mib": 768,
+  "runs": [
+    {
+      "ok": true,
+      "checks": [
+        {
+          "route": "/health",
+          "status": 200,
+          "request_id": "ce7dd8ba046747c6bdf2f969153dec71"
+        },
+        {
+          "route": "/version",
+          "status": 200,
+          "request_id": "e629584ad87048bda81cb0b77ef318d4"
+        },
+        {
+          "route": "/predict",
+          "status": 200,
+          "request_id": "91c8f9f499fb49cab71cc7cc7596efb3"
+        },
+        {
+          "route": "/predict",
+          "status": 422,
+          "request_id": "c8b62ec59ed54b0e88a3eea2215adf44"
+        }
+      ],
+      "version": "char-v3",
+      "execution": "selected",
+      "run_id": null,
+      "code_ref": "4138c33cf92655e735284d99a17bc43f3ec28990",
+      "model_sha256": "ea877f70bdb88682f3c55ad2207a0150a69329a4b06badd9803d9161633ed284",
+      "label": "refund",
+      "confidence": 0.857021
+    },
+    {
+      "ok": true,
+      "checks": [
+        {
+          "route": "/health",
+          "status": 200,
+          "request_id": "ae50374f273848069a1a654bd018a987"
+        },
+        {
+          "route": "/version",
+          "status": 200,
+          "request_id": "4e4ab03f21be4059a96a0ff8d4e84962"
+        },
+        {
+          "route": "/predict",
+          "status": 200,
+          "request_id": "6e522fb05c6f4ed1aea1ea715194308b"
+        },
+        {
+          "route": "/predict",
+          "status": 422,
+          "request_id": "ab96fe156e2c4003b37d1d33d81b080c"
+        }
+      ],
+      "version": "char-v2",
+      "execution": "previous",
+      "run_id": null,
+      "code_ref": "4138c33cf92655e735284d99a17bc43f3ec28990",
+      "model_sha256": "8df3f92aa8faa0b52d41db90636dcac72a3f42ce9cbecca85d0defe77beacba6",
+      "label": "refund",
+      "confidence": 0.750936
+    },
+    {
+      "ok": true,
+      "checks": [
+        {
+          "route": "/health",
+          "status": 200,
+          "request_id": "7d47516fbd0746c19f72c81869d4c630"
+        },
+        {
+          "route": "/version",
+          "status": 200,
+          "request_id": "83ee6f59e3c649ce94141adab84ee218"
+        },
+        {
+          "route": "/predict",
+          "status": 200,
+          "request_id": "1fa1db2e866340b987f052a3430f81a0"
+        },
+        {
+          "route": "/predict",
+          "status": 422,
+          "request_id": "90f4d224f60f49efbf48a0a7bd32b078"
+        }
+      ],
+      "version": "char-v3",
+      "execution": "selected",
+      "run_id": null,
+      "code_ref": "4138c33cf92655e735284d99a17bc43f3ec28990",
+      "model_sha256": "ea877f70bdb88682f3c55ad2207a0150a69329a4b06badd9803d9161633ed284",
+      "label": "refund",
+      "confidence": 0.857021
+    }
+  ]
+}
