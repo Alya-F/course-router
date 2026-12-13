@@ -1,2 +1,4 @@
---constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.12.txt
+# Снимок после чистой установки с ограничениями Apache Airflow для 3.12
+# https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.12.txt
+-c locks/airflow-py312.txt
 apache-airflow==2.11.0

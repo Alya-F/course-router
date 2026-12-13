@@ -1,0 +1,37 @@
+name: Check course router
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install runtime and isolated Airflow
+        run: bash scripts/setup.sh
+      - name: Unit tests and quality gate
+        run: bash scripts/check.sh
+      - name: Reproduce MLflow, Registry and API
+        run: .venv/bin/python -m scripts.demo
+      - name: Verify three DAG runs
+        run: .airflow-venv/bin/python scripts/airflow_demo.py
+      - name: Build, smoke-test, roll back and restore
+        run: bash scripts/docker_smoke.sh
+      - name: Check consistency of fresh evidence
+        run: .venv/bin/python -m scripts.verify --live
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifecycle-evidence
+          include-hidden-files: true
+          path: |
+            .state/evidence/*.json
+            .state/evidence/*.jsonl
+            artifacts/airflow.json
+            artifacts/docker.json
