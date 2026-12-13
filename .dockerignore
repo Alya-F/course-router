@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements*.txt
+!data/train.csv
+!eval/cases.jsonl
+!eval/policy.json
+!app/*.py
+!pipeline/*.py
+!router/*.py
+!router/config.json
+!scripts/*.py
+!dags/*.py
+**/__pycache__
+**/*.py[cod]
