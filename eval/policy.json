@@ -1,0 +1,10 @@
+{
+  "version": "gate-1",
+  "eval_version": "eval-1",
+  "train_version": "train-1",
+  "min_accuracy": 0.8,
+  "min_class_recall": 0.5,
+  "required_invalid_rejection": 1,
+  "valid_per_class": 4,
+  "invalid_count": 4
+}

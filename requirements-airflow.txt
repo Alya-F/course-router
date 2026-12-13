@@ -1,0 +1,2 @@
+--constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.12.txt
+apache-airflow==2.11.0

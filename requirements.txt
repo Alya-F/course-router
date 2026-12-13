@@ -1,0 +1,6 @@
+-r requirements-api.txt
+httpx==0.28.1
+mlflow==2.22.1
+pandas==2.2.3
+pyarrow==19.0.1
+SQLAlchemy==2.0.41
