@@ -45,7 +45,19 @@ def release(execution):
     directory = home() / "releases" / check_id(execution)
     meta = read(directory / "release.json")
     path = directory / "model.joblib"
-    if meta["execution"] != execution or sha(path) != meta["model_sha256"]:
+    inputs = read(directory / "inputs.json")
+    report = read(directory / "report.json")
+    gate = read(directory / "gate.json")
+    valid = (
+        meta["execution"] == inputs["execution"] == execution
+        and meta["version"] == inputs["model"]["version"] == report["version"]
+        and meta["code_ref"] == inputs["code_ref"]
+        and meta["model_sha256"] == report["model_sha256"] == sha(path)
+        and report["inputs_sha256"] == sha(directory / "inputs.json")
+        and gate["passed"] is True and gate["report_sha256"] == sha(directory / "report.json")
+        and meta["gate_sha256"] == sha(directory / "gate.json")
+    )
+    if not valid:
         raise ValueError("Нарушена целостность выпуска")
     return path, meta
 
