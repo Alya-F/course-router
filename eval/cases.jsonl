@@ -1,0 +1,20 @@
+{"id":"E01","category":"normal","text":"Хочу вернуть деньги за курс","expected":"refund"}
+{"id":"E02","category":"normal","text":"Где найти сертификат после обучения?","expected":"certificate"}
+{"id":"E03","category":"normal","text":"Проверьте, пожалуйста, прошла ли моя оплата","expected":"order"}
+{"id":"E04","category":"normal","text":"Что входит в программу курса?","expected":"course"}
+{"id":"E05","category":"normal","text":"Как оформить возврат средств?","expected":"refund"}
+{"id":"E06","category":"normal","text":"Можно скачать мой диплом?","expected":"certificate"}
+{"id":"E07","category":"normal","text":"Покажи все мои покупки","expected":"order"}
+{"id":"E08","category":"normal","text":"Меня интересует расписание занятий","expected":"course"}
+{"id":"E09","category":"boundary","text":"Заказ оплачен, но я передумала. Верните, пожалуйста, деньги.","expected":"refund"}
+{"id":"E10","category":"boundary","text":"Прошла 79 процентов, уже выдадите сертифкат?","expected":"certificate"}
+{"id":"E11","category":"boundary","text":"Сколько процентов курса я уже прошла?","expected":"order"}
+{"id":"E12","category":"boundary","text":"Пока не купил. Сориентируйте по стоимости и длительности.","expected":"course"}
+{"id":"E13","category":"boundary","text":"Через сколько дней после отмены заказа вернутся средства?","expected":"refund"}
+{"id":"E14","category":"boundary","text":"Заказ оплачен. Не вижу в кабинете документа об окончании.","expected":"certificate"}
+{"id":"E15","category":"boundary","text":"Оплатил, но в личном кабинете пусто. Откройте доступ.","expected":"order"}
+{"id":"E16","category":"boundary","text":"Смогу без подготовки? Расскажите о требованиях к новичкам.","expected":"course"}
+{"id":"E17","category":"invalid","text":"   ","expected":"reject"}
+{"id":"E18","category":"invalid","text":null,"expected":"reject"}
+{"id":"E19","category":"invalid","text":"Добрый день\u0000проверка","expected":"reject"}
+{"id":"E20","category":"invalid","text":"ЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯ","expected":"reject"}

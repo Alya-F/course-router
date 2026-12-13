@@ -1,0 +1,41 @@
+{
+  "seed": 42,
+  "variants": {
+    "baseline": {
+      "version": "word-v1",
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        1
+      ],
+      "C": 1
+    },
+    "stable": {
+      "version": "char-v2",
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "C": 2
+    },
+    "candidate": {
+      "version": "char-v3",
+      "analyzer": "char_wb",
+      "ngram_range": [
+        2,
+        5
+      ],
+      "C": 4
+    },
+    "regression": {
+      "version": "prior-probe",
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        1
+      ],
+      "strategy": "prior"
+    }
+  }
+}
